@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Timer App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>🌍 World Timer</h1>
+            <p class="subtitle">Current Time in Different Time Zones</p>
+        </header>
+
+        <!-- Search Filter Section -->
+        <div class="filters">
+            <button class="back-btn" id="backBtn" title="Go back to all countries">
+                <span class="back-arrow">←</span> Back
+            </button>
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-box" 
+                placeholder="Search country or city..."
+                aria-label="Search for countries or cities"
+            >
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Timer Cards Grid -->
+            <div class="timezones-grid" id="timerGrid">
+                <!-- Timer cards are inserted here by JavaScript -->
+            </div>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="footer">
+            <p>&copy; 2026 World Timer App by eungobs</p>
+        </footer>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,728 @@
+/* ========================================
+   RESET & GLOBAL STYLES
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+/* ========================================
+   CONTAINER
+   ======================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========================================
+   HEADER SECTION
+   ======================================== */
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 1.2em;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* ========================================
+   FILTER SECTION
+   ======================================== */
+.filters {
+    padding: 20px 20px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* ========================================
+   BACK BUTTON
+   ======================================== */
+.back-btn {
+    padding: 10px 16px;
+    background-color: #667eea;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+}
+
+.back-btn:hover {
+    background-color: #764ba2;
+    transform: translateX(-3px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.back-btn.active {
+    display: flex;
+}
+
+.back-arrow {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* ========================================
+   SEARCH BOX
+   ======================================== */
+.search-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 20px;
+    font-size: 1em;
+    border: 2px solid #667eea;
+    border-radius: 50px;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+}
+
+.search-box:focus {
+    border-color: #764ba2;
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+    transform: translateY(-2px);
+}
+
+.search-box::placeholder {
+    color: #aaa;
+}
+
+/* ========================================
+   MAIN CONTENT AREA
+   ======================================== */
+.main-content {
+    padding: 40px 20px;
+    flex: 1;
+}
+
+/* ========================================
+   TIMEZONES GRID
+   ======================================== */
+.timezones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   TIMER CARD
+   ======================================== */
+.timer-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border-left: 5px solid #667eea;
+    cursor: pointer;
+}
+
+.timer-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    border-left-color: #764ba2;
+}
+
+.timer-card.hidden {
+    display: none;
+}
+
+/* ========================================
+   FLAG CONTAINER
+   ======================================== */
+.flag-container {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    background: #f0f0f0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flag-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.flag-image[src=""] {
+    display: none;
+}
+
+.timer-card:hover .flag-image {
+    transform: scale(1.05);
+}
+
+.flag-loading {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ========================================
+   CARD CONTENT
+   ======================================== */
+.card-content {
+    padding: 25px;
+}
+
+.card-header {
+    margin-bottom: 20px;
+}
+
+.country-info h2 {
+    font-size: 1.5em;
+    color: #333;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.country-info p {
+    font-size: 0.9em;
+    color: #666;
+    margin: 0;
+}
+
+/* ========================================
+   TIME DISPLAY
+   ======================================== */
+.time-display {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.time {
+    font-size: 2em;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.date {
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+/* ========================================
+   TIMEZONE INFO
+   ======================================== */
+.timezone-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-top: 1px solid #e0e0e0;
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+
+.timezone-label {
+    color: #666;
+    font-weight: 500;
+}
+
+.utc-offset {
+    background-color: #f0f0f0;
+    padding: 5px 12px;
+    border-radius: 20px;
+    color: #667eea;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+}
+
+/* ========================================
+   NO RESULTS
+   ======================================== */
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.no-results h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.footer {
+    background-color: #f8f9fa;
+    padding: 20px;
+    text-align: center;
+    color: #666;
+    font-size: 0.9em;
+    border-top: 1px solid #e0e0e0;
+    margin-top: auto;
+}
+
+/* ========================================
+   MEDIA QUERIES - TABLET (1024px and below)
+   ======================================== */
+@media (max-width: 1024px) {
+    .timezones-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .header h1 {
+        font-size: 2.5em;
+    }
+
+    .header {
+        padding: 30px 20px;
+    }
+
+    .main-content {
+        padding: 30px 20px;
+    }
+
+    .filters {
+        padding: 15px 20px;
+    }
+
+    .search-box {
+        max-width: 350px;
+    }
+}
+
+/* ========================================
+   MEDIA QUERIES - MEDIUM TABLET (768px and below)
+   ======================================== */
+@media (max-width: 768px) {
+    .container {
+        border-radius: 15px;
+    }
+
+    .header h1 {
+        font-size: 2em;
+    }
+
+    .header {
+        padding: 25px 15px;
+    }
+
+    .subtitle {
+        font-size: 1em;
+    }
+
+    .filters {
+        padding: 15px 15px;
+        gap: 10px;
+    }
+
+    .search-box {
+        max-width: 100%;
+        padding: 10px 18px;
+        font-size: 0.95em;
+    }
+
+    .back-btn {
+        padding: 9px 14px;
+        font-size: 0.9em;
+    }
+
+    .main-content {
+        padding: 25px 15px;
+    }
+
+    .timezones-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 18px;
+    }
+
+    .flag-container {
+        height: 150px;
+    }
+
+    .card-content {
+        padding: 20px;
+    }
+
+    .country-info h2 {
+        font-size: 1.3em;
+    }
+
+    .time {
+        font-size: 1.6em;
+    }
+
+    .card-header {
+        margin-bottom: 15px;
+    }
+
+    .timezone-info {
+        font-size: 0.85em;
+    }
+
+    .utc-offset {
+        padding: 4px 10px;
+        font-size: 0.85em;
+    }
+}
+
+/* ========================================
+   MEDIA QUERIES - SMALL TABLET (640px and below)
+   ======================================== */
+@media (max-width: 640px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        border-radius: 12px;
+    }
+
+    .header h1 {
+        font-size: 1.7em;
+    }
+
+    .header {
+        padding: 20px 12px;
+    }
+
+    .subtitle {
+        font-size: 0.95em;
+    }
+
+    .filters {
+        padding: 12px 12px;
+        gap: 8px;
+        flex-direction: column;
+    }
+
+    .search-box {
+        padding: 10px 16px;
+        font-size: 0.9em;
+        width: 100%;
+        order: 2;
+    }
+
+    .back-btn {
+        padding: 8px 12px;
+        font-size: 0.85em;
+        width: 100%;
+        justify-content: center;
+        order: 1;
+    }
+
+    .main-content {
+        padding: 20px 12px;
+    }
+
+    .timezones-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .flag-container {
+        height: 140px;
+    }
+
+    .card-content {
+        padding: 18px;
+    }
+
+    .country-info h2 {
+        font-size: 1.2em;
+    }
+
+    .country-info p {
+        font-size: 0.85em;
+    }
+
+    .time {
+        font-size: 1.5em;
+        letter-spacing: 1px;
+    }
+
+    .date {
+        font-size: 0.85em;
+    }
+
+    .time-display {
+        padding: 18px;
+        margin-bottom: 12px;
+    }
+
+    .timezone-info {
+        padding: 10px 0;
+        font-size: 0.8em;
+    }
+
+    .footer {
+        padding: 15px;
+        font-size: 0.8em;
+    }
+}
+
+/* ========================================
+   MEDIA QUERIES - MOBILE (480px and below)
+   ======================================== */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .header h1 {
+        font-size: 1.4em;
+        margin-bottom: 5px;
+    }
+
+    .header {
+        padding: 18px 10px;
+    }
+
+    .subtitle {
+        font-size: 0.85em;
+    }
+
+    .filters {
+        padding: 10px 10px;
+        gap: 6px;
+        flex-direction: column;
+    }
+
+    .search-box {
+        padding: 10px 14px;
+        font-size: 0.88em;
+        border-radius: 25px;
+        width: 100%;
+        order: 2;
+    }
+
+    .back-btn {
+        padding: 8px 12px;
+        font-size: 0.8em;
+        width: 100%;
+        justify-content: center;
+        order: 1;
+    }
+
+    .main-content {
+        padding: 15px 10px;
+    }
+
+    .timezones-grid {
+        gap: 12px;
+    }
+
+    .flag-container {
+        height: 120px;
+    }
+
+    .timer-card {
+        border-radius: 12px;
+    }
+
+    .timer-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card-content {
+        padding: 15px;
+    }
+
+    .country-info h2 {
+        font-size: 1.1em;
+        margin-bottom: 3px;
+    }
+
+    .country-info p {
+        font-size: 0.8em;
+    }
+
+    .time {
+        font-size: 1.4em;
+        letter-spacing: 1px;
+        margin-bottom: 3px;
+    }
+
+    .date {
+        font-size: 0.75em;
+    }
+
+    .time-display {
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+    }
+
+    .card-header {
+        margin-bottom: 12px;
+    }
+
+    .timezone-info {
+        padding: 8px 0;
+        font-size: 0.75em;
+    }
+
+    .timezone-label {
+        font-size: 0.75em;
+    }
+
+    .utc-offset {
+        padding: 3px 8px;
+        font-size: 0.75em;
+        border-radius: 15px;
+    }
+
+    .footer {
+        padding: 12px;
+        font-size: 0.75em;
+    }
+
+    .no-results {
+        padding: 40px 15px;
+    }
+
+    .no-results h3 {
+        font-size: 1.2em;
+    }
+}
+
+/* ========================================
+   MEDIA QUERIES - EXTRA SMALL (360px and below)
+   ======================================== */
+@media (max-width: 360px) {
+    .header h1 {
+        font-size: 1.2em;
+    }
+
+    .subtitle {
+        font-size: 0.8em;
+    }
+
+    .search-box {
+        padding: 9px 12px;
+        font-size: 0.8em;
+    }
+
+    .back-btn {
+        padding: 7px 10px;
+        font-size: 0.75em;
+    }
+
+    .country-info h2 {
+        font-size: 1em;
+    }
+
+    .time {
+        font-size: 1.3em;
+    }
+
+    .flag-container {
+        height: 100px;
+    }
+
+    .card-content {
+        padding: 12px;
+    }
+
+    .time-display {
+        padding: 12px;
+    }
+
+    .timezone-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .utc-offset {
+        width: 100%;
+        text-align: center;
+    }
+}
